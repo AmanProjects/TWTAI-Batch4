@@ -1,35 +1,24 @@
-# Create a New Order
+# Create A New Order
 
-## Create A New Order
+The Orders endpoint will be used to create orders. An order is created by the system when this endpoint is called by the client application, and the order is then stored in the database so that it can be retrieved later by other parts of the system or by the user who wants to see their order history.
 
-This endpoint will be used to create a new order in the system. It will be used when a customer wants to purchase something from the store. The request will be fired with the right values and is returned by the API as a response.
+## Parameters
 
-### Request
+- customer_id: the customer
+- items: the items
+- coupon: a coupon
+- notes: notes
 
-`GET /orders`
+## Response
 
-### Parameters
+A JSON object is returned by the endpoint.
 
-| Name | Description |
-|------|-------------|
-| customer_id | Customer ID |
-| items | The items being purchased |
-| shipping_address | Shipping address |
+## Example
 
-### Example
-
-```bash
-curl -X GET https://api.example.com/orders?customer_id=abc123
+```
+curl https://api.example.com/orders
 ```
 
-### Response
+## Notes
 
-```json
-{
-  "status": "ok"
-}
-```
-
-### Notes
-
-This is a sample doc with intentional quality issues for workshop exercises.
+The endpoint uses idempotency for safety. Make sure to pass the right values. The order will be processed asynchronously and a webhook will be fired when it is done.
