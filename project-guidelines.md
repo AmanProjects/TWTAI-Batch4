@@ -8,12 +8,16 @@
 
 > **Important — capstone demos are published publicly.** As noted by Punit, the demo video of every capstone project will be uploaded to YouTube. Build and present the project as a **generic, public-safe** piece of work from day one. See Section 5 for what this means in practice.
 
+
+
 ## 1. Project Tracks
 
-| Project Track | Scope / Included Ideas | Assignment | Members |
-| ------------- | ---------------------- | ---------- | ------- |
-| Release Notes | Release note generator and release-notes/project-update workflow. | One track per individual |  |
-| Document Intelligence Platform | Rapid first drafts from demo recordings, wiki pages, and marketing content; automated pre-review for style, completeness, and readiness; converter, rebranding across documents, document transformation, and document cleanup. | One track per individual |  |
+
+| Project Track                    | Scope / Included Ideas                                                                                                                                                                                                          | Assignment               | Members |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------- |
+| Documention Process Improvements | Develop AI automation to help improve documentation process                                                                                                                                                                     | One track per individual |         |
+| Document Intelligence Platform   | Rapid first drafts from demo recordings, wiki pages, and marketing content; automated pre-review for style, completeness, and readiness; converter, rebranding across documents, document transformation, and document cleanup. | One track per individual |         |
+
 
 Track assignment is fixed once confirmed. Individuals work within their assigned track only; cross-track ideas can be referenced but must not become the deliverable.
 
@@ -25,15 +29,19 @@ Track assignment is fixed once confirmed. Individuals work within their assigned
 4. A 3-slide presentation deck delivered live on Day 8.
 5. A 2-minute-or-less demo video embedded in or linked from the deck.
 
+
+
 ## 3. Day 8 Capstone Presentation
 
 Every individual presents on Day 8. The deck is exactly three slides — no appendix slides during the live run.
 
-| Slide | Content | Notes |
-| ----- | ------- | ----- |
-| Slide 1 — Problem and Project | The problem statement, who it affects, and what the project is. State the input, the output, and what "good" looks like. | Keep it to the problem and the solution shape. No architecture dumps. |
-| Slide 2 — Demo Video | A recorded demo of the working proof-of-concept, 2 minutes or less. | Must be a recording, not a live run. Show real input to real output. |
+
+| Slide                                 | Content                                                                                                                                                                              | Notes                                                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| Slide 1 — Problem and Project         | The problem statement, who it affects, and what the project is. State the input, the output, and what "good" looks like.                                                             | Keep it to the problem and the solution shape. No architecture dumps.         |
+| Slide 2 — Demo Video                  | A recorded demo of the working proof-of-concept, 2 minutes or less.                                                                                                                  | Must be a recording, not a live run. Show real input to real output.          |
 | Slide 3 — Workshop Learnings and Repo | How the workshop learnings were applied — prompts, skills, subagents, MCP servers, workflows, or other techniques covered — plus a link to the GitHub repository holding the source. | Name the specific techniques used and where in the project they were applied. |
+
 
 **Presentation rules.**
 
@@ -41,6 +49,8 @@ Every individual presents on Day 8. The deck is exactly three slides — no appe
 - The demo video must be recorded and tested in advance. A failed live demo is not a substitute.
 - The GitHub link on Slide 3 must be reachable by reviewers without extra access requests. If the repo must stay private, add reviewers before Day 8.
 - The deck must be committed to the repository alongside the code.
+
+
 
 ## 4. Demo Video Requirements
 
@@ -50,6 +60,8 @@ Every individual presents on Day 8. The deck is exactly three slides — no appe
 - Narration or on-screen captions are required so the video is understandable without the presenter talking over it.
 - Commit the video file or a stable link to it in the repository.
 - **The video will be uploaded to YouTube.** Record it as public-facing content: no confidential screens, no internal URLs or tool names that are not already public, no customer or employee names, and no copyrighted material. Clear your browser tabs, notifications, and desktop before recording.
+
+
 
 ## 5. Public Content and Confidentiality Rules
 
@@ -88,6 +100,8 @@ Anything you are unsure about should be removed or replaced with a placeholder. 
 - Raise blockers early with a proposed option, not just a problem statement.
 - Prepare the Day 8 narrative: problem, approach, workflow, proof-of-concept, limitations, and recommended next steps.
 
+
+
 ## 7. GitHub Repository and Information Management
 
 Each individual must have their own GitHub repository. The repository is the official source of truth for the project.
@@ -107,7 +121,11 @@ No critical work should live only on a personal machine, private drive, or chat 
 - It must include a README or usage note so another person can reproduce the demo.
 - It must end with an honest recommendation: continue, pivot, merge with another project, or stop.
 
+
+
 ## 9. Scope Boundaries
+
+
 
 ### Release Notes
 
@@ -115,12 +133,16 @@ No critical work should live only on a personal machine, private drive, or chat 
 - Do not expand into every documentation output type unless it directly improves release note generation.
 - Suggested demo: input feature/change data -> generated release note draft -> reviewer checklist or quality score.
 
+
+
 ### Document Intelligence Platform
 
 - Focus on one or two high-value flows: document transformation, format conversion, brand terminology cleanup, first-draft generation, or automated pre-review for style, completeness, and readiness.
 - Avoid building a full platform in the proof-of-concept. Depth on one flow beats breadth across five.
 - Suggested demo (converter/rebranding): Word/sample content -> DITA-XML or cleaned/rebranded output -> validation summary.
 - Suggested demo (draft generator/pre-review): source material -> first draft -> automated review report -> revised draft recommendations.
+
+
 
 ## 10. Required Artifacts
 
@@ -131,6 +153,8 @@ No critical work should live only on a personal machine, private drive, or chat 
 - The 3-slide deck and the 2-minute demo video.
 - Final recommendation: continue, merge, pivot, or stop.
 
+
+
 ## 11. Collaboration Norms
 
 - Each individual owns their own capstone. Helping others is encouraged; submitting shared work as an individual capstone is not.
@@ -138,3 +162,4 @@ No critical work should live only on a personal machine, private drive, or chat 
 - Capture decisions in the GitHub repository, not only in chat.
 - Use respectful disagreement. Challenge the idea, not the person.
 - Escalate anything that blocks the Day 8 presentation as early as possible.
+
