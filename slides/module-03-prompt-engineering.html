@@ -526,12 +526,12 @@ Output: Markdown table — Section | Status | Finding | Fix</code></pre>
       <div class="slide-body"><h1>What Are Agent Skills?</h1>
 <p>Skills are <strong>reusable prompt templates</strong> — saved expert personas you invoke with <code>/skill-name</code>.</p>
 <ol>
-<li>Create a markdown file (<code>SKILL.md</code> or <code>.claude/commands/*.md</code>)</li>
+<li>Create a folder with a <code>SKILL.md</code> file inside it</li>
 <li>When invoked, content is injected as instructions</li>
 <li>Claude executes using built-in tools (read, search, bash)</li>
 </ol>
-<p>Skills do <strong>not</strong> run code themselves — they guide AI behavior.</p>
-<blockquote>Use skills for AI judgment. Use MCP tools for deterministic logic.</blockquote>
+<p>Mostly instructions, but a skill folder can also carry a small helper script that Claude runs.</p>
+<blockquote>Use instructions for AI judgment. Use code (a skill script or an MCP tool) for anything that must be exact.</blockquote>
 </div>
     </section>
 
@@ -542,28 +542,27 @@ Output: Markdown table — Section | Status | Finding | Fix</code></pre>
 <table>
 <thead><tr><th>Scope</th><th>Claude Code</th><th>Cursor</th><th>Git?</th></tr></thead>
 <tbody>
-<tr><td><strong>Project</strong></td><td><code>.claude/commands/&lt;name&gt;.md</code></td><td><code>.cursor/skills/&lt;name&gt;/SKILL.md</code></td><td>✅</td></tr>
-<tr><td><strong>Agent Skill</strong></td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td>—</td><td>✅</td></tr>
-<tr><td><strong>Personal</strong></td><td><code>.claude/commands/user/&lt;name&gt;.md</code></td><td>—</td><td>❌</td></tr>
-<tr><td><strong>Global</strong></td><td><code>~/.claude/skills/&lt;name&gt;/SKILL.md</code></td><td><code>~/.cursor/skills/&lt;name&gt;/SKILL.md</code></td><td>N/A</td></tr>
+<tr><td><strong>Project</strong> (team)</td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code><br><small>or older <code>.claude/commands/&lt;name&gt;.md</code></small></td><td><code>.cursor/skills/&lt;name&gt;/SKILL.md</code></td><td>✅</td></tr>
+<tr><td><strong>Personal</strong> (you, every project)</td><td><code>~/.claude/skills/&lt;name&gt;/SKILL.md</code></td><td><code>~/.cursor/skills/&lt;name&gt;/SKILL.md</code></td><td>❌</td></tr>
 </tbody></table>
-<p><strong>Priority:</strong> project skills override global when names conflict.</p>
+<p><strong>Same name?</strong> Personal beats project (enterprise beats both). <code>.claude/commands/user/</code> is <em>not</em> private: it only adds a <code>/user:</code> prefix.</p>
 </div>
     </section>
 
-    <!-- Slide 8: Format A vs Format B -->
+    <!-- Slide 8: The Skill Folder -->
     <section class="slide" id="slide-8">
       <div class="slide-number">8 / 18</div>
-      <div class="slide-body"><h1>Format A vs Format B</h1>
-<table>
-<thead><tr><th></th><th>Format A (quick)</th><th>Format B (Agent Skill)</th></tr></thead>
-<tbody>
-<tr><td><strong>Path</strong></td><td><code>.claude/commands/&lt;name&gt;.md</code></td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td></tr>
-<tr><td><strong>Frontmatter</strong></td><td>Optional</td><td><code>name</code> + <code>description</code></td></tr>
-<tr><td><strong>Runs via</strong></td><td><code>/name</code></td><td><code>/name</code> or auto-invoked</td></tr>
-<tr><td><strong>Best for</strong></td><td>Quick one-file prompts</td><td>Sharing, auto-discovery, helpers</td></tr>
-</tbody></table>
-<p>Start with Format A today. <code>skill-creator</code> produces Format B.</p>
+      <div class="slide-body"><h1>The Skill Folder</h1>
+<pre class="code-block"><code>.claude/skills/check-api-doc/   ← folder name = /check-api-doc
+└── SKILL.md
+
+---
+description: Review API docs for required sections.
+  Use when checking API doc completeness.
+---
+You are a senior technical editor…   ← RTCCO goes here</code></pre>
+<p>The <strong>description</strong> says what it does and when to use it, so Claude can pick the skill up when you ask in plain words.</p>
+<p><small>Older single-file form: <code>.claude/commands/&lt;name&gt;.md</code>, which still works. <code>skill-creator</code> makes folders like this one.</small></p>
 </div>
     </section>
 
@@ -577,7 +576,7 @@ Context: [audience, style guide]          ← C
 Check for: 1. … 2. …                      ← detailed task
 Constraints: [what NOT to do]             ← C
 Output: [exact table or list format]      ← O</code></pre>
-<p>Templates: <code>resources/skill-templates.md</code> · Examples: <code>sample-project/.claude/commands/</code></p>
+<p>Templates: <code>resources/skill-templates.md</code> · Examples (older single-file form): <code>sample-project/.claude/commands/</code></p>
 </div>
     </section>
 
@@ -598,12 +597,12 @@ Output: [exact table or list format]      ← O</code></pre>
       <div class="slide-number">11 / 18</div>
       <div class="slide-body"><h1>Workshop: Build Your First Skill</h1>
 <p><strong>Step 1:</strong> Create the folder</p>
-<pre class="code-block"><code>mkdir -p .claude/commands</code></pre>
-<p><strong>Step 2:</strong> Create <code>.claude/commands/check-api-doc.md</code> using RTCCO</p>
+<pre class="code-block"><code>mkdir -p .claude/skills/check-api-doc</code></pre>
+<p><strong>Step 2:</strong> Create <code>SKILL.md</code> in it: a <code>description</code> in frontmatter, then RTCCO</p>
 <p><strong>Step 3:</strong> Test it</p>
 <pre class="code-block"><code>/check-api-doc sample-project/test-docs/bad-api-doc.md</code></pre>
 <p><strong>Step 4:</strong> Iterate — fix one thing that didn't work</p>
-<p><em>Cursor users: <code>mkdir -p .cursor/skills/check-api-doc</code> and create <code>SKILL.md</code> instead.</em></p>
+<p><em>Cursor users: same file, in <code>.cursor/skills/check-api-doc/</code>.</em></p>
 </div>
     </section>
 
@@ -644,8 +643,8 @@ Output: [exact table or list format]      ← O</code></pre>
 <table>
 <thead><tr><th>✅ Do</th><th>❌ Don't</th></tr></thead>
 <tbody>
-<tr><td>Be specific with Role</td><td>Write code inside skills — use MCP tools</td></tr>
-<tr><td>Set output format explicitly</td><td>Exceed ~500 words — split into multiple skills</td></tr>
+<tr><td>Be specific with Role</td><td>Ask the AI to count or measure by eye — use a script or tool</td></tr>
+<tr><td>Set output format explicitly</td><td>Let <code>SKILL.md</code> pass ~500 lines — move detail to separate files</td></tr>
 <tr><td>Use <code>$ARGUMENTS</code> for file input</td><td>Duplicate deterministic tool logic</td></tr>
 <tr><td>One skill = one task</td><td>Leave constraints open-ended</td></tr>
 </tbody></table>
@@ -657,7 +656,7 @@ Output: [exact table or list format]      ← O</code></pre>
       <div class="slide-number">15 / 18</div>
       <div class="slide-body"><h1>Level Up: The <code>skill-creator</code> Tool</h1>
 <p>You built a skill by hand. Now automate the busywork.</p>
-<p><strong><code>skill-creator</code></strong> interviews you, scaffolds Format B skills, and can test and improve existing ones.</p>
+<p><strong><code>skill-creator</code></strong> interviews you, scaffolds skill folders, and can test and improve existing ones.</p>
 <p><strong>Install (one time):</strong></p>
 <pre class="code-block"><code>/plugin install skill-creator@claude-plugins-official</code></pre>
 <p><strong>Use it:</strong> <code>/skill-creator</code> — then describe your task in plain language.</p>
@@ -699,12 +698,12 @@ Output: [exact table or list format]      ← O</code></pre>
 <ul class="checklist">
 <li><input type="checkbox" disabled> Name the 5 RTCCO elements from memory</li>
 <li><input type="checkbox" disabled> Explain why <code>$ARGUMENTS</code> makes a skill reusable</li>
-<li><input type="checkbox" disabled> Choose the right skill scope (project, personal, global)</li>
+<li><input type="checkbox" disabled> Choose the right skill scope (project or personal)</li>
 <li><input type="checkbox" disabled> Build a skill from a blank markdown file</li>
 <li><input type="checkbox" disabled> Test and iterate based on output quality</li>
 <li><input type="checkbox" disabled> Identify which RTCCO element is weakest in a prompt</li>
 <li><input type="checkbox" disabled> Install <code>skill-creator</code> and scaffold a skill with it</li>
-<li><input type="checkbox" disabled> Explain Format A vs Format B</li>
+<li><input type="checkbox" disabled> Create a skill folder with a <code>SKILL.md</code> and a clear description</li>
 </ul>
 <p><strong>Next: Module 4 — Sharing Your Skills →</strong></p>
 </div>
