@@ -286,17 +286,19 @@ You already do this. It's progressive disclosure — a quick-start page that lin
 
 **3. `hooks/hooks.json` — the reminder**
 
-Fires after every file edit. Runs `scripts/nudge.sh`, which is nine lines and reads like plain English:
+Fires after every file edit. Runs `scripts/nudge.sh`, which is a few lines and reads like plain English:
 
 ```bash
 event="$(cat)"                        # what just happened
 
 if printf '%s' "$event" | grep -qE '\.(md|mdx)"'; then
-  echo "house-style: a Markdown file changed — run /house-style before publishing."
+  printf '%s\n' '{"systemMessage": "house-style: a Markdown file changed. Run /house-style on it before publishing.", ...}'
 fi
 ```
 
 If you can read a conditional in a template language, you can read that.
+
+> **Why the reminder is JSON, not a plain `echo`.** After a file edit, Claude Code doesn't show a hook's plain text to you or to Claude. A small JSON reply fixes that: `systemMessage` appears in your session, and `additionalContext` is passed to Claude. Copy the script as it is and change only the message text.
 
 **4. `bin/longest-sentence` — give Claude a fact**
 
@@ -350,7 +352,7 @@ Then move your worked examples into a sibling `examples.md` and point at it from
 
 ### Step 3 — Add the hook (5 min)
 
-Copy `hooks/hooks.json` and `scripts/nudge.sh` from `house-style`. Change the message to yours.
+Copy `hooks/hooks.json` and `scripts/nudge.sh` from `house-style`. Change the message text to yours, and keep the JSON quotes and braces as they are.
 
 Make the script runnable — **this is the number-one reason hooks silently don't work:**
 
@@ -587,8 +589,8 @@ Before Day 8, confirm you can:
 | If you want… | Go to |
 |---|---|
 | Every component, the full manifest, and the Agent Plugins spec | [Module 8, engineering track](../08-plugin-components/lesson.md) |
-| A refresher on marketplaces and publishing | [Module 4](../04-skill-patterns/lesson.md) |
-| To build a real tool instead of a `bin/` script | [Module 6](../06-building-mcp-tools/lesson.md) |</textarea>
+| A refresher on marketplaces and publishing | [Module 4](../04-skill-patterns-intermediate/lesson.md) |
+| To build a real tool instead of a `bin/` script | [Module 6](../06-building-mcp-tools-advanced/lesson.md) |</textarea>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
   document.getElementById('doc').innerHTML = marked.parse(document.getElementById('md').value);
