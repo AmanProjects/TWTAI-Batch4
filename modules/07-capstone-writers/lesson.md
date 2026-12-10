@@ -478,5 +478,5 @@ Before Day 8, confirm you can:
 | If you want… | Go to |
 |---|---|
 | To hand-build the site and add an `about-me` MCP server | [Module 7, engineering track](../07-capstone/lesson.md) |
-| To build MCP servers yourself | [Module 6](../06-building-mcp-tools/lesson.md) |
-| To ship all of this to your team as one install | [Module 4](../04-skill-patterns/lesson.md) and [Module 8](../08-plugin-components/lesson.md) |
+| To build MCP servers yourself | [Module 6](../06-building-mcp-tools-advanced/lesson.md) |
+| To ship all of this to your team as one install | [Module 4](../04-skill-patterns-intermediate/lesson.md) and [Module 8](../08-plugin-components/lesson.md) |

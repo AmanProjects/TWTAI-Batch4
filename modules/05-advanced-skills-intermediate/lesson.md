@@ -89,17 +89,29 @@ If you leave the flag out, you get **local** scope. That is the most common reas
 
 **Goal:** Let Claude read your Git repositories directly.
 
-**Step 1:** Install the server package
+**Step 1:** Install `uv`, the tool that runs the server
+
+The official Git MCP server is a Python program, published as `mcp-server-git`. There is no npm package for it. You run it with `uvx`, which comes with `uv`:
 
 ```bash
-npm install -g @modelcontextprotocol/server-git
+# macOS or Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-**Step 2:** Register it with Claude Code
+Close and reopen your terminal, then check it with `uvx --version`.
+
+**Step 2:** Register it with Claude Code, at user scope
 
 ```bash
-claude mcp add git -- npx -y @modelcontextprotocol/server-git /path/to/your/repo
+claude mcp add --scope user git -- uvx mcp-server-git --repository /path/to/your/repo
 ```
+
+Use the full path to the repository you want Claude to read. `--repository` limits the server to that one repository.
+
+> **Good to know:** Claude Code can already run `git` commands in your project without this server. The Git MCP server is here because it is the simplest example of a local (stdio) server. It is also useful in tools that can't run commands, such as Claude Desktop.
 
 **Step 3:** Verify it's registered
 
