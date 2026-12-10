@@ -88,7 +88,7 @@ You don't need to become a developer. But understanding MCP servers means you ca
 
 ## Step 1: Explore the Starter Project (15 min)
 
-Open `sample-project/`. Let's understand the structure:
+Open the `sample-project/` folder at the top of the course repo (the same folder whose test docs you used on Days 1 and 3). Let's understand the structure:
 
 ```
 sample-project/
@@ -100,6 +100,7 @@ sample-project/
     good-api-doc.md     ← A well-written example
     bad-api-doc.md      ← A doc with deliberate issues
     style-guide.md      ← The style guide resource
+  .claude/commands/     ← Example skills from Module 3 (not used today)
 ```
 
 ### Reading `package.json` Like a Technical Writer
@@ -127,7 +128,7 @@ In plain language:
 
 ### Install the Dependencies (Do This Now)
 
-You need **Node.js 20 or later**. Check with `node --version`. Then, from the module folder:
+You need **Node.js 22 or later** (the current LTS). Check with `node --version`. Then, from the top folder of the course repo:
 
 ```bash
 cd sample-project
@@ -203,7 +204,7 @@ server.registerTool(
     const content = fs.readFileSync(resolveDocPath(filePath), "utf-8");
     const requiredSections = [
       "Description", "Authentication", "Parameters",
-      "Response", "Errors", "Example"
+      "Response", "Error", "Example"
     ];
     const missing = requiredSections.filter(
       section => !content.toLowerCase().includes(section.toLowerCase())
@@ -305,8 +306,8 @@ server.registerTool(
 ### Build and Test
 
 ```bash
-cd sample-project
-npm install      # only needed once
+cd sample-project   # skip this line if you are already in sample-project
+npm install         # only needed once
 npm run build
 ```
 
@@ -316,7 +317,7 @@ If it compiles without errors, a `dist/index.js` file appears and you're ready t
 
 ## Step 4: Connect to Claude Code (15 min)
 
-Add the server to Claude Code's configuration. Run this in your **terminal** (not inside a Claude Code chat), from the folder where you normally start Claude for this course, such as the `06-building-mcp-tools-advanced` folder:
+Add the server to Claude Code's configuration. Run this in your **terminal** (not inside a Claude Code chat), from the top folder of the course repo, which is where you start Claude for this course:
 
 ```bash
 claude mcp add doc-quality-checker -- node /absolute/path/to/sample-project/dist/index.js
