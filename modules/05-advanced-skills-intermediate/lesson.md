@@ -111,6 +111,8 @@ claude mcp add --scope user git -- uvx mcp-server-git --repository /path/to/your
 
 Use the full path to the repository you want Claude to read. `--repository` limits the server to that one repository.
 
+> **Read the approval prompts.** This server can also stage, commit and reset (`git_add`, `git_commit`, `git_reset`), not only read. Claude Code asks before it uses a tool; say no to anything you didn't ask for.
+
 > **Good to know:** Claude Code can already run `git` commands in your project without this server. The Git MCP server is here because it is the simplest example of a local (stdio) server. It is also useful in tools that can't run commands, such as Claude Desktop.
 
 **Step 3:** Verify it's registered

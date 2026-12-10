@@ -304,7 +304,7 @@ If you can read a conditional in a template language, you can read that.
 
 ```bash
 $ longest-sentence needs-work.md
-needs-work.md   51 words   In order to be able to successfully begin working…
+needs-work.md   12 words   To start using the Orders API, you need an API token
 ```
 
 Anything in `bin/` becomes a command Claude can run **by name** while the plugin is enabled.
@@ -332,6 +332,8 @@ That creates `~/.claude/skills/your-name-style/` with the folders already in pla
 ```bash
 cp -r modules/08-plugin-components-writers/house-style ~/.claude/skills/your-name-style
 ```
+
+If you copy it, open `.claude-plugin/plugin.json` and change `"name": "house-style"` to `"name": "your-name-style"`. The plugin's name comes from that field, not from the folder, and the commands below use it.
 
 ### Step 2 — Write the skill (15 min — this is the module)
 
@@ -374,11 +376,13 @@ Then `chmod +x bin/<name>`.
 ### Step 5 — Check it (4 min)
 
 ```bash
-claude plugin validate ~/.claude/skills/your-name-style --strict
+claude plugin validate ~/.claude/skills/your-name-style
 claude plugin details your-name-style
 ```
 
-`validate` catches typos and structural mistakes before anyone else sees them. **Run it every single time before you publish.** `--strict` turns warnings into failures — use it once you're confident.
+`validate` catches typos and structural mistakes before anyone else sees them. **Run it every single time before you publish.** Read the result line: `Validation passed` or `Validation passed with warnings` means the plugin loads.
+
+> **About warnings.** A plugin with a `bin/` tool always gets one warning: claude.ai doesn't accept `bin/` folders, though Claude Code loads them fine. That is expected for this module. Also expect advice about an icon and a README install line; those only matter if you submit the plugin to Anthropic's directory. Adding `--strict` turns every warning into a failure, so use it only on plugins that have no `bin/` folder, or in an automated check where you have fixed every warning.
 
 `details` shows your always-on token cost. **Look at the number.** If it's higher than you expected, your descriptions are too long.
 
@@ -559,7 +563,7 @@ A working example of the portable layout is at [`../08-plugin-components/portabl
 1. **Publish** your plugin and get one teammate to install and run it. If it doesn't work on their machine, it isn't shipped.
 2. **Move the long material** out of your `SKILL.md` into a sibling reference file, and check the token cost dropped with `claude plugin details`.
 3. **Add one `userConfig` value** so another team could adopt your plugin without forking it.
-4. **Audit your Module 4 marketplace** with `claude plugin validate --strict`. Fix the warnings.
+4. **Audit your Module 4 marketplace** with `claude plugin validate` (run it in the folder that holds `.claude-plugin/marketplace.json`). Fix any errors, and read each warning to decide whether it applies to you.
 5. **Write down** which of your team's rules should be hooks rather than skills, and why.
 
 ---
