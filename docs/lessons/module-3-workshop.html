@@ -91,7 +91,7 @@ A skill lives in one of two places. The place decides who can use it.
 
 - Available only within a **specific project**
 - Committed to git — shared with your team
-- The older single-file form, `.claude/commands/<name>.md`, still works and is used in the first exercises below
+- The older single-file form, `.claude/commands/<name>.md`, still works; you'll see it in older examples
 
 ```
 your-project/
@@ -123,16 +123,20 @@ Skills that come from a plugin never clash, because their names carry the plugin
 
 Let's create a skill that generates a summary of any file.
 
-**Step 1:** Create the commands directory in your project:
+**Step 1:** Create the skill folder in your project:
 
 ```bash
-mkdir -p .claude/commands
+mkdir -p .claude/skills/summarize
 ```
 
-**Step 2:** Create `.claude/commands/summarize.md`:
+**Step 2:** Create `.claude/skills/summarize/SKILL.md`:
 
 ```markdown
-Analyze the currently selected file or the file the user specifies.
+---
+description: Summarize a source file's purpose, exports, dependencies and complexity. Use when someone asks what a file does.
+---
+
+Analyze the currently selected file or the file the user specifies: $ARGUMENTS
 
 Provide:
 1. **Purpose** — What does this file do? (1-2 sentences)
@@ -149,15 +153,21 @@ Keep the summary under 200 words.
 /summarize src/extension.ts
 ```
 
-That's it! No frontmatter required for project skills — the filename becomes the command name.
+That's it! The folder name (`summarize`) becomes the command name, and the `description` lets Claude use the skill when you just ask "what does this file do?".
+
+> **Older format:** the same instructions saved as `.claude/commands/summarize.md` (no folder, no frontmatter) also work. You'll see that format in older examples, including `sample-project/.claude/commands/`.
 
 ---
 
 ### Exercise 2 — A Skill with Frontmatter and Arguments
 
-Create `.claude/commands/create-test.md`:
+Create `.claude/skills/create-test/SKILL.md`:
 
 ```markdown
+---
+description: Generate unit tests for a file or function using the project's existing test framework.
+---
+
 You are a test engineer. Generate unit tests for the file or function the user specifies.
 
 User arguments: $ARGUMENTS
@@ -230,7 +240,7 @@ If the code looks good, say so briefly. Don't invent problems.
 
 ### Exercise 4 — A Skill That Chains Other Skills
 
-Skills can reference other skills or multi-step workflows. Create `.claude/commands/full-review.md`:
+Skills can reference other skills or multi-step workflows. Create `.claude/skills/full-review/SKILL.md` (add a `description` line in frontmatter, as in Exercise 1):
 
 ```markdown
 Perform a complete review of this project's MCP server:
@@ -261,12 +271,12 @@ Stop after each major step and report progress.
 
 1. Open **Cursor Chat** (Cmd+L) or **Composer** (Cmd+I)
 2. If using Claude Code within Cursor's terminal, type `/` to list skills
-3. Skills in `.claude/commands/` are automatically detected
+3. Skills in `.claude/skills/` (and older commands in `.claude/commands/`) are automatically detected
 
 ### Both IDEs
 
 - Skills are picked up automatically — no restart needed after creating a new `.md` file
-- The skill list updates when you add/remove files from the commands directory
+- The skill list updates when you add or remove skill folders (run `/reload-skills` if one doesn't appear)
 - You can invoke skills mid-conversation to switch Claude's behavior
 
 ---

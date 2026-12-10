@@ -27,14 +27,28 @@
 
 **Not private:** a subfolder like `.claude/commands/user/` only adds a name prefix (`/user:name`); the file is still committed.
 
-### Format A vs Format B
+### The skill folder
 
-| | Format A (quick command) | Format B (Agent Skill) |
+```
+.claude/skills/check-api-doc/     ← folder name = /check-api-doc
+└── SKILL.md                      ← frontmatter, then instructions
+```
+
+```markdown
+---
+description: [What it does]. Use when [when Claude should reach for it].
+---
+[RTCCO instructions, using $ARGUMENTS for the input]
+```
+
+| | Skill folder (use this) | Older single-file command |
 |--|--------------------------|------------------------|
-| **Path** | `.claude/commands/<name>.md` | `.claude/skills/<name>/SKILL.md` |
-| **Frontmatter** | Optional | `name` + `description` required for global |
-| **How it runs** | You type `/<name>` | `/<name>` or auto-invoked when relevant |
-| **Best for** | Quick one-file prompts | Shared skills, auto-discovery, bundled helpers |
+| **Path** | `.claude/skills/<name>/SKILL.md` | `.claude/commands/<name>.md` |
+| **Frontmatter** | `description` (recommended); `name` optional | Optional |
+| **How it runs** | `/<name>`, or Claude uses it when your request matches | Same |
+| **Extra files** | Can hold helper files next to `SKILL.md` | Single file only |
+
+New skill not showing in the `/` list? Check the file is named exactly `SKILL.md`, then run `/reload-skills`.
 
 ---
 
