@@ -7,6 +7,9 @@
 
 > **Choosing a track.** This is the writers' version of Module 8. You'll build and ship a real team plugin. If you write code and want the complete component reference — LSP servers, workflows, monitors, the manifest schema field by field, the Agent Plugins spec — take the [engineering track](../08-plugin-components/lesson.md) instead. Facilitators: run one, not both.
 
+
+> **Batch 4 schedule: Day 7, second half.** In this batch, Modules 7 and 8 share one two-hour session, and this module gets the last 50 minutes. **Before class, read "The Problem This Solves" and Part 1** (about 15 minutes); Day 7 opens with a 10-minute recap of both. In class: Part 2 (10 min), Part 3 (25 min, with Step 4 optional), and Part 5 cut down to publishing through your Module 4 marketplace (10 min). **Part 4 (`userConfig`) is homework item 3**, and Part 6 and the discussion questions are self-paced reading. Day 8 is a 15-minute refresh of the whole course, followed by capstone presentations.
+
 ---
 
 ## The Problem This Solves
@@ -515,7 +518,7 @@ A working example of the portable layout is at [`../08-plugin-components/portabl
 
 ---
 
-## Homework (before the showcase)
+## Homework (before Day 8)
 
 1. **Publish** your plugin and get one teammate to install and run it. If it doesn't work on their machine, it isn't shipped.
 2. **Move the long material** out of your `SKILL.md` into a sibling reference file, and check the token cost dropped with `claude plugin details`.
@@ -527,7 +530,7 @@ A working example of the portable layout is at [`../08-plugin-components/portabl
 
 ## ✅ Writers' Track Checklist
 
-Before the showcase, confirm you can:
+Before Day 8, confirm you can:
 
 - [ ] Explain what a plugin is, in one sentence, to someone who's never seen one
 - [ ] Tell a command from a skill from an agent from a hook — and say who starts each

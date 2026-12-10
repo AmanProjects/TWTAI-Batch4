@@ -46,7 +46,7 @@ concepts        skill                           workflows       production tools
 
 ## Course Structure
 
-Eight modules, one per workshop day, two hours each. Days 7 and 8 each have a parallel **writers' track** (no-code) alongside the engineering track.
+Eight modules over eight workshop days, two hours each. Modules 7 and 8 run together on Day 7, each with a parallel **writers' track** (no-code) alongside the engineering track. Day 8 is a 15-minute refresh followed by capstone presentations (see [project-guidelines.md](project-guidelines.md)).
 
 | Module | Level | Topic | Folder | Duration |
 |--------|-------|-------|--------|----------|
@@ -56,12 +56,13 @@ Eight modules, one per workshop day, two hours each. Days 7 and 8 each have a pa
 | 4 | 🟡 Intermediate | **Sharing your skills** — marketplaces, plugins, install and publish | `04-skill-patterns-intermediate` | 2 hrs |
 | 5 | 🟡 Intermediate | **Advanced skills** — MCP servers, multi-step workflows, peer review | `05-advanced-skills-intermediate` | 2 hrs |
 | 6 | 🟠 Advanced | **Building MCP tools** — explore and extend a real MCP server | `06-building-mcp-tools-advanced` | 2 hrs |
-| 7 | 🟠 Advanced | **Capstone** — build and publish a portfolio site (+ writers' track) | `07-capstone`, `07-capstone-writers` | 2 hrs |
-| 8 | 🔴 Expert | **Plugin anatomy** — every component, ship your standard (+ writers' track) | `08-plugin-components`, `08-plugin-components-writers` | 2 hrs |
+| 7 | 🟠 Advanced | **Capstone** — build and publish a portfolio site (+ writers' track) | `07-capstone`, `07-capstone-writers` | Day 7, first half |
+| 8 | 🔴 Expert | **Plugin anatomy** — every component, ship your standard (+ writers' track) | `08-plugin-components`, `08-plugin-components-writers` | Day 7, second half |
+| — | — | **Refresh and capstone presentations** | [`project-guidelines.md`](project-guidelines.md) | Day 8 |
 
 **Total:** 16 hours live + ~2 hrs pre-work + ~1–2 hrs/week practice
 
-> **Using Claude.ai instead of Claude Code?** The lessons are written for the Claude Code CLI, but days 1–5 can be done entirely in the Claude.ai web interface, and day 7 publishes from the browser. See the [Claude.ai web-interface guide](workshop-site/claude-web-guide.html) for a step-by-step mapping of every command-line task to its browser equivalent.
+> **Using Claude.ai instead of Claude Code?** The lessons are written for the Claude Code CLI, but days 1–5 can be done entirely in the Claude.ai web interface, and day 7's portfolio publishes from the browser. See the [Claude.ai web-interface guide](workshop-site/claude-web-guide.html) for a step-by-step mapping of every command-line task to its browser equivalent.
 
 ---
 

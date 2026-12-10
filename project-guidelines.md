@@ -33,7 +33,7 @@ Track assignment is fixed once confirmed. Individuals work within their assigned
 
 ## 3. Day 8 Capstone Presentation
 
-Every individual presents on Day 8. The deck is exactly three slides — no appendix slides during the live run.
+Day 8 opens with a 15-minute refresh of everything the workshop covered; the rest of the session is presentations. Every individual presents on Day 8. The deck is exactly three slides — no appendix slides during the live run.
 
 
 | Slide                                 | Content                                                                                                                                                                              | Notes                                                                         |
