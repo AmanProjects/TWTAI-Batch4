@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -8,19 +9,25 @@ const server = new McpServer({
   version: "1.0.0",
 });
 
+// Claude Code tells the server where your project folder is (CLAUDE_PROJECT_DIR).
+// Relative paths such as "test-docs/bad-api-doc.md" are resolved from there.
+function resolveDocPath(filePath: string): string {
+  return path.resolve(process.env.CLAUDE_PROJECT_DIR ?? process.cwd(), filePath);
+}
+
 // ── Tool 1: Check completeness ────────────────────────────────────────────────
 
-server.tool(
+server.registerTool(
   "check_doc_completeness",
-  "Check if a documentation file has all required sections",
   {
-    filePath: {
-      type: "string",
-      description: "Path to the documentation file to check",
-    },
+    title: "Check doc completeness",
+    description: "Check if a documentation file has all required sections",
+    inputSchema: z.object({
+      filePath: z.string().describe("Path to the documentation file to check"),
+    }),
   },
   async ({ filePath }) => {
-    const content = fs.readFileSync(filePath, "utf-8");
+    const content = fs.readFileSync(resolveDocPath(filePath), "utf-8");
     const requiredSections = [
       "Description", "Authentication", "Parameters",
       "Response", "Errors", "Example"
@@ -49,13 +56,18 @@ server.tool(
 // TODO (Homework): Add extract_api_endpoints following the same pattern.
 
 // ── Resource: Style guide ─────────────────────────────────────────────────────
-// TODO (Module 7): Expose your style-guide.md as a resource.
+// TODO (Homework): Expose test-docs/style-guide.md as a resource (pattern in the lesson).
 
 // ── Start the server ─────────────────────────────────────────────────────────
 
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
+  // Log to stderr, never stdout: stdout carries the MCP protocol messages.
+  console.error("doc-quality-checker running on stdio");
 }
 
-main().catch(console.error);
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

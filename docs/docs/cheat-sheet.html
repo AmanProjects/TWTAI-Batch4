@@ -138,20 +138,24 @@ No preamble. Begin with the first line of content.
 // 1. Create server
 const server = new McpServer({ name: "doc-quality-checker", version: "1.0.0" });
 
-// 2. Register tool (deterministic)
-server.tool(
-  "tool_name",          // name AI uses to call it
-  "What it does",       // helps AI decide WHEN to call it
-  { filePath: { type: "string", description: "..." } },
+// 2. Register tool (deterministic). Inputs are described with zod: import { z } from "zod";
+server.registerTool(
+  "tool_name",                                  // name AI uses to call it
+  {
+    description: "What it does",                // helps AI decide WHEN to call it
+    inputSchema: z.object({ filePath: z.string().describe("...") }),
+  },
   async ({ filePath }) => {
     return { content: [{ type: "text", text: "result" }] };
   }
 );
 
 // 3. Register resource (readable data)
-server.resource("style-guide", "file://style-guide", async (uri) => ({
-  contents: [{ uri: uri.href, mimeType: "text/markdown", text: content }],
-}));
+server.registerResource(
+  "style-guide", "docs://style-guide",
+  { description: "Team style guide", mimeType: "text/markdown" },
+  async (uri) => ({ contents: [{ uri: uri.href, text: content }] })
+);
 
 // 4. Start
 await server.connect(new StdioServerTransport());
