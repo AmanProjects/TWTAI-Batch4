@@ -6,7 +6,7 @@
  * LSP framing is Content-Length headers, not newline-delimited JSON — that is
  * the one structural difference from the MCP server next door.
  *
- * The full version of this idea is modules/07-capstone/docs-lsp/.
+ * The full version of this idea is Bonus_Material/examples/docs-lsp/.
  */
 
 const MAX_WORDS = 25;

@@ -11,7 +11,7 @@ This program runs two ways. Pick one before you install anything.
 
 | | Writers' track (Claude.ai web) | Engineering track (Claude Code) |
 |---|---|---|
-| **Covers** | Days 1–5 fully; day 7 publishes from the browser | All 8 days, including plugins, local MCP servers, and LSP |
+| **Covers** | Days 1–5 fully; day 7's portfolio publishes from the browser | All 8 days, including plugins and local MCP servers |
 | **You need** | A Claude account and a browser | Everything in this guide (steps 1–9) |
 | **Setup time** | ~5 minutes | ~60 minutes |
 | **Accounts** | Claude account (plus GitHub for day 7) | Claude, GitHub, and Atlassian accounts |
