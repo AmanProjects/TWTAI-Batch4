@@ -49,7 +49,7 @@
 
 By the end of Module 3, you will be able to:
 - Name the five elements of an effective prompt and apply each one
-- Explain where skills live and how scope (project, personal, global) affects sharing
+- Explain where skills live and how scope (project or personal) affects sharing
 - Create a working skill from scratch using the RTCCO framework
 - Test and iterate on a skill until it produces consistent, useful output
 - Use `skill-creator` to scaffold or refine a skill
@@ -151,28 +151,28 @@ Ask yourself: which version would you trust on a real doc review?
 
 ## What Agent Skills Are (5 min)
 
-An **Agent Skill** (also called a custom slash command in Claude Code) is a reusable prompt template stored as a markdown file. When you run `/skill-name`, the skill's content is injected into the conversation as instructions — giving the AI a specialized persona and checklist for that task.
+An **Agent Skill** is a reusable set of instructions stored as a markdown file. When you run `/skill-name`, or when Claude decides the skill fits your request, the skill's content is added to the conversation as instructions — giving the AI a specialized persona and checklist for that task. (Claude Code used to call these *custom slash commands*. Commands are now part of skills, and `.claude/commands/` files still work.)
 
-Skills do **not** run code themselves. They guide the AI's behavior. The power comes from combining clear natural-language instructions with the AI's built-in tools (file read, search, and so on).
+Most of a skill's power comes from clear natural-language instructions combined with the AI's built-in tools (file read, search, and so on). A skill folder can also carry a small helper script, such as a word counter, that Claude runs when the instructions tell it to. Your first skills won't need one.
 
-The rule to remember: **use skills for AI judgment, use MCP tools for deterministic logic.**
+The rule to remember: **use skill instructions for AI judgment; use code (a script in the skill, or an MCP tool) for anything that must come out the same every time.**
 
 ---
 
 ## Where Skills Live (5 min)
 
-| Scope | Claude Code path | Cursor path | Commit to Git? |
-|-------|-----------------|-------------|---------------|
-| **Project** (team-shared) | `.claude/commands/<name>.md` | `.cursor/skills/<name>/SKILL.md` | ✅ Yes |
-| **Agent Skill** (project) | `.claude/skills/<name>/SKILL.md` | — | ✅ Yes |
-| **Personal** (you only, one project) | `.claude/commands/user/<name>.md` | — | ❌ No |
-| **Global** (all projects) | `~/.claude/skills/<name>/SKILL.md` | `~/.cursor/skills/<name>/SKILL.md` | N/A |
+| Scope | Who can use it | Claude Code path | Cursor path | Commit to Git? |
+|-------|----------------|-----------------|-------------|---------------|
+| **Project** | Everyone who opens this project | `.claude/skills/<name>/SKILL.md` (or the older `.claude/commands/<name>.md`) | `.cursor/skills/<name>/SKILL.md` | ✅ Yes |
+| **Personal** | Only you, in every project on your computer | `~/.claude/skills/<name>/SKILL.md` | `~/.cursor/skills/<name>/SKILL.md` | ❌ No, it's in your home folder |
 
-> **🔵 Beginner Tip:** Start with a **project skill** so your team can use it. If you use personal project skills in Claude Code, add `.claude/commands/user/` to `.gitignore`.
+> **🔵 Beginner Tip:** Start with a **project skill** so your team can use it. Keep a skill **personal** when it is just for you, such as a skill that reflects your own working habits.
 
-When skill names conflict in Claude Code, **project skills win** over global skills.
+> **Watch out:** a subfolder inside `.claude/commands/`, such as `.claude/commands/user/`, does **not** make a skill private. It only adds a prefix to the name (`/user:my-skill`), and the file is committed with the rest of the project.
 
-Decide now, for the skill you're about to build: project, personal, or global?
+When a personal skill and a project skill have the same name, Claude Code runs **your personal one**. (The order is: an organization's enterprise skills, then personal, then project.) Skills from plugins never clash, because their names carry the plugin prefix, such as `/doc-skills:check-style`.
+
+Decide now, for the skill you're about to build: project or personal?
 
 ---
 
@@ -201,7 +201,7 @@ your-project/
 
 Format B is the successor to Format A. Anthropic's `skill-creator` produces Format B. Format A still works and is fine for quick one-file prompts.
 
-Global skills (Format B in `~/.claude/skills/` or `~/.cursor/skills/`) **require** `name` and `description` frontmatter.
+In Format B, `name` is optional (it defaults to the folder name), but always write a `description`: it is how Claude knows when to use the skill.
 
 ---
 
@@ -357,8 +357,8 @@ Skills are picked up automatically when you add or remove files — no restart n
 
 | ✅ Do | ❌ Don't |
 |-------|---------|
-| Be specific with Role | Write code inside skills — use MCP tools |
-| Set output format explicitly | Exceed ~500 words — split into multiple skills |
+| Be specific with Role | Ask the AI to count or measure by eye — use a script or tool |
+| Set output format explicitly | Let `SKILL.md` grow past ~500 lines — move detail into separate files |
 | Use `$ARGUMENTS` for file input | Duplicate deterministic tool logic |
 | One skill = one task | Leave constraints open-ended |
 
@@ -462,7 +462,7 @@ Before moving to Module 4, confirm you can:
 
 - [ ] Name the five RTCCO elements from memory
 - [ ] Explain why `$ARGUMENTS` makes a skill reusable
-- [ ] Choose the right skill scope (project, personal, or global) for a given use case
+- [ ] Choose the right skill scope (project or personal) for a given use case
 - [ ] Build a skill file from a blank markdown file
 - [ ] Test a skill and iterate based on output quality
 - [ ] Identify which RTCCO element is weakest in a given prompt

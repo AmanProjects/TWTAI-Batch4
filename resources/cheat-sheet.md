@@ -19,12 +19,13 @@
 
 | Scope | Claude Code path | Cursor path | Commit to Git? |
 |-------|-----------------|-------------|---------------|
-| **Project** (team-shared) | `.claude/commands/<name>.md` | `.cursor/skills/<name>/SKILL.md` | ✅ Yes |
-| **Project** (Agent Skill folder) | `.claude/skills/<name>/SKILL.md` | — | ✅ Yes |
-| **Personal** (you only, one project) | `.claude/commands/user/<name>.md` | — | ❌ No |
-| **Global** (all projects) | `~/.claude/skills/<name>/SKILL.md` | `~/.cursor/skills/<name>/SKILL.md` | N/A |
+| **Project** (team-shared) | `.claude/skills/<name>/SKILL.md` | `.cursor/skills/<name>/SKILL.md` | ✅ Yes |
+| **Project** (older single-file command) | `.claude/commands/<name>.md` | — | ✅ Yes |
+| **Personal** (you only, all your projects) | `~/.claude/skills/<name>/SKILL.md` | `~/.cursor/skills/<name>/SKILL.md` | ❌ No (home folder) |
 
-**Priority (Claude Code):** project skills override global skills when names conflict.
+**Priority (Claude Code):** when names conflict, enterprise beats personal, and personal beats project. Plugin skills never conflict: they run as `/plugin-name:skill-name`.
+
+**Not private:** a subfolder like `.claude/commands/user/` only adds a name prefix (`/user:name`); the file is still committed.
 
 ### Format A vs Format B
 

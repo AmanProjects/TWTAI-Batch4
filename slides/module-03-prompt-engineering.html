@@ -530,8 +530,8 @@ Output: Markdown table — Section | Status | Finding | Fix</code></pre>
 <li>When invoked, content is injected as instructions</li>
 <li>Claude executes using built-in tools (read, search, bash)</li>
 </ol>
-<p>Skills do <strong>not</strong> run code themselves — they guide AI behavior.</p>
-<blockquote>Use skills for AI judgment. Use MCP tools for deterministic logic.</blockquote>
+<p>Mostly instructions, but a skill folder can also carry a small helper script that Claude runs.</p>
+<blockquote>Use instructions for AI judgment. Use code (a skill script or an MCP tool) for anything that must be exact.</blockquote>
 </div>
     </section>
 
@@ -542,12 +542,10 @@ Output: Markdown table — Section | Status | Finding | Fix</code></pre>
 <table>
 <thead><tr><th>Scope</th><th>Claude Code</th><th>Cursor</th><th>Git?</th></tr></thead>
 <tbody>
-<tr><td><strong>Project</strong></td><td><code>.claude/commands/&lt;name&gt;.md</code></td><td><code>.cursor/skills/&lt;name&gt;/SKILL.md</code></td><td>✅</td></tr>
-<tr><td><strong>Agent Skill</strong></td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td>—</td><td>✅</td></tr>
-<tr><td><strong>Personal</strong></td><td><code>.claude/commands/user/&lt;name&gt;.md</code></td><td>—</td><td>❌</td></tr>
-<tr><td><strong>Global</strong></td><td><code>~/.claude/skills/&lt;name&gt;/SKILL.md</code></td><td><code>~/.cursor/skills/&lt;name&gt;/SKILL.md</code></td><td>N/A</td></tr>
+<tr><td><strong>Project</strong> (team)</td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code><br><small>or older <code>.claude/commands/&lt;name&gt;.md</code></small></td><td><code>.cursor/skills/&lt;name&gt;/SKILL.md</code></td><td>✅</td></tr>
+<tr><td><strong>Personal</strong> (you, every project)</td><td><code>~/.claude/skills/&lt;name&gt;/SKILL.md</code></td><td><code>~/.cursor/skills/&lt;name&gt;/SKILL.md</code></td><td>❌</td></tr>
 </tbody></table>
-<p><strong>Priority:</strong> project skills override global when names conflict.</p>
+<p><strong>Same name?</strong> Personal beats project (enterprise beats both). <code>.claude/commands/user/</code> is <em>not</em> private: it only adds a <code>/user:</code> prefix.</p>
 </div>
     </section>
 
@@ -644,8 +642,8 @@ Output: [exact table or list format]      ← O</code></pre>
 <table>
 <thead><tr><th>✅ Do</th><th>❌ Don't</th></tr></thead>
 <tbody>
-<tr><td>Be specific with Role</td><td>Write code inside skills — use MCP tools</td></tr>
-<tr><td>Set output format explicitly</td><td>Exceed ~500 words — split into multiple skills</td></tr>
+<tr><td>Be specific with Role</td><td>Ask the AI to count or measure by eye — use a script or tool</td></tr>
+<tr><td>Set output format explicitly</td><td>Let <code>SKILL.md</code> pass ~500 lines — move detail to separate files</td></tr>
 <tr><td>Use <code>$ARGUMENTS</code> for file input</td><td>Duplicate deterministic tool logic</td></tr>
 <tr><td>One skill = one task</td><td>Leave constraints open-ended</td></tr>
 </tbody></table>
@@ -699,7 +697,7 @@ Output: [exact table or list format]      ← O</code></pre>
 <ul class="checklist">
 <li><input type="checkbox" disabled> Name the 5 RTCCO elements from memory</li>
 <li><input type="checkbox" disabled> Explain why <code>$ARGUMENTS</code> makes a skill reusable</li>
-<li><input type="checkbox" disabled> Choose the right skill scope (project, personal, global)</li>
+<li><input type="checkbox" disabled> Choose the right skill scope (project or personal)</li>
 <li><input type="checkbox" disabled> Build a skill from a blank markdown file</li>
 <li><input type="checkbox" disabled> Test and iterate based on output quality</li>
 <li><input type="checkbox" disabled> Identify which RTCCO element is weakest in a prompt</li>
