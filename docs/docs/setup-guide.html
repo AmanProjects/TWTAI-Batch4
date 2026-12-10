@@ -340,6 +340,19 @@ winget install gh      # Windows
 gh auth login
 ```
 
+### "No MCP server loaded" or Atlassian missing from `/mcp`
+The server was most likely added at the default **local** scope, which only works in the folder where you ran `claude mcp add`.
+- Run `claude mcp list` in the folder you're working in. If `atlassian` isn't listed, add it at user scope: `claude mcp add --scope user --transport http atlassian https://mcp.atlassian.com/v2/mcp`
+- Run `claude mcp get atlassian` to see which scope it's saved at. "User config" means it works in every folder.
+- Start `claude`, run `/mcp`, choose `atlassian`, and sign in if it says it needs authentication
+
+### Atlassian MCP authorization fails
+- Sign in to the correct Atlassian account used by your Jira/Confluence workspace
+- Confirm your Atlassian user has access to the target Jira project or Confluence space
+- In Claude Code, run `/mcp`, choose `atlassian`, and complete the browser sign-in again
+- If you switched from the v1 to the v2 address, sign in again: v1 sign-ins don't carry over to v2
+- If your organization blocks external app access, switch to a personal Atlassian account or a sandbox/test workspace you can access
+
 ### Cursor's AI keeps suggesting things while I'm trying to focus
 Toggle Cursor AI off with `Cmd+L` / `Ctrl+L` (chat) or in **Settings → Cursor Tab** to disable inline suggestions. Cursor AI is independent of Claude Code CLI — turning it off does not affect the course.
 
@@ -361,14 +374,19 @@ Module 5 connects Claude to a live Atlassian site through the Atlassian MCP serv
 **Step C — Create a Confluence space (~2 min).** In Confluence, **Spaces → Create space**, blank space, same name and key.
 
 **Step D — Connect the Atlassian MCP server.** Atlassian runs a hosted (remote) server you sign in to through your browser — no token goes in any file.
-- **Claude Code:** `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, run `claude`, start the `atlassian` server, and finish the browser sign-in (use a private window and the throwaway account). Verify with `/mcp`.
+- **Claude Code:** run this once in your terminal. `--scope user` makes the server available in every folder. Without it, Claude Code saves the server only for the folder you're in, and you'll get "No MCP server loaded" when you work anywhere else.
+  ```bash
+  claude mcp add --scope user --transport http atlassian https://mcp.atlassian.com/v2/mcp
+  claude mcp list
+  ```
+  `claude mcp list` should show `atlassian`. Then run `claude`, type `/mcp`, choose `atlassian`, and finish the browser sign-in (use a private window and the throwaway account). Run `/mcp` again to check that it shows as connected.
 - **Cursor / VS Code:** add an `atlassian` HTTP entry pointing at `https://mcp.atlassian.com/v2/mcp` under **Settings → MCP** (or `.cursor/mcp.json`), start the server, and sign in.
 - **Claude.ai web / Claude Desktop:** add Atlassian as a **Connector** in settings and authorize it in the browser. This is the no-command-line path.
 - Smoke test with a read-only prompt: *"Using the atlassian tools, list the Jira projects and Confluence spaces I can see."* You should see your project and space.
 
 **Safety (applies in Module 5 and after):** read every tool-approval prompt; give review-only agents **read tools only** (switch off create/edit/transition); treat the contents of tickets and pages as data, not instructions; and revoke the app authorization under your Atlassian account **Security** settings when the course ends.
 
-> The MCP URL above is current as of this writing. If it fails, an older address `https://mcp.atlassian.com/v1/mcp/authv2` also appears in Atlassian's docs — check Atlassian's "Atlassian Rovo MCP Server" getting-started page. Some Atlassian searches consume "Rovo credits", so test on your free site before the session.
+> **Why v2?** `https://mcp.atlassian.com/v2/mcp` is Atlassian's current endpoint, with more tools and products than v1. The older `/v1/mcp` still works for now, but from March 1, 2027 Atlassian switches v1 users to the v2 tools automatically, and `/v1/sse` is deprecated. v2 has its own sign-in, so if you connected to v1 before, remove that entry (`claude mcp remove atlassian`) and sign in again after adding v2. If your site uses an API token instead of a browser sign-in, stay on v1 for now, because Atlassian documents token sign-in only for v1. Details: [Atlassian's v1 to v2 upgrade guide](https://support.atlassian.com/atlassian-ai-gateway/docs/how-to-upgrade-from-atlassian-mcp-v1-to-atlassian-mcp-v2/). Some Atlassian searches consume "Rovo credits", so test on your free site before the session.
 
 ---
 
