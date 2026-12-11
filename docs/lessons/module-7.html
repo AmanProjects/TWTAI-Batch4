@@ -39,7 +39,7 @@
 **Duration:** 2 hours | **Prerequisite:** Modules 1–6
 
 
-> **Batch 4 schedule: Day 7.** In this batch, Modules 7 and 8 share one two-hour session that follows the writers' track agenda: the portfolio first ([writers' Module 7](../07-capstone-writers/lesson.md)), then a team plugin ([writers' Module 8](../08-plugin-components-writers/lesson.md)). If you're on the engineering track, use this lesson as self-paced depth: the hand-written site, LinkedIn sign-in, the `about-me` MCP server, and model tuning. Day 8 is a 15-minute refresh of the whole course, followed by capstone presentations.
+> **Batch 4 schedule: Day 7.** Day 7 is the whole two-hour session for this module, and it follows the writers' track agenda ([writers' Module 7](../07-capstone-writers/lesson.md)). If you're on the engineering track, use this lesson as self-paced depth: the hand-written site, the Claude.ai Portfolio Studio artifact, LinkedIn sign-in, the `about-me` MCP server, and model tuning. Day 8 is a 15-minute refresh of the whole course, followed by capstone presentations.
 
 ---
 
@@ -58,6 +58,7 @@ By the end of Module 7, you will be able to:
 - Generate a **static portfolio site** (HTML/CSS/JS) that renders from `resume.json`
 - Build a `portfolio-builder` **agent** that regenerates the whole site from your data
 - Add **Sign in with LinkedIn** and import your work experience from a LinkedIn data export
+- Use an **artifact in Claude.ai** (Portfolio Studio) to import a PDF into `resume.json`, add projects and links, and publish to GitHub
 - **Deploy** to GitHub Pages and get a public URL
 - **Tune the model** with `CLAUDE.md`, Cursor rules, and context/cost optimizations
 
@@ -493,6 +494,93 @@ git add resume.json && git commit -m "Update experience" && git push
 ```
 
 Pages redeploys automatically within a minute. **Your résumé is now a living, versioned website.**
+
+---
+
+
+
+## Create Artifacts in Claude.ai: Your Portfolio Studio (25 min)
+
+Everything so far ran in Claude Code. You can also run the whole portfolio workflow from the browser, in one **artifact** that you keep using after the course. An **artifact** is a standalone page or small app that Claude.ai runs in a panel beside the chat.
+
+### What the Portfolio Studio does
+
+The worked example includes [`portfolio-studio.html`](./portfolio-example/portfolio-studio.html), a single-file artifact with four tabs:
+
+| Tab | What it does |
+|---|---|
+| **1 Import** | Gives you a prompt to convert your PDF to `resume.json` in the chat, then loads the result. Can also convert in-page if the sandbox allows it. |
+| **2 Edit** | Form editor for every field. **Add projects**, sample-work links, profile links, skills, and details. |
+| **3 Preview** | Renders the portfolio with the same header, hero, and footer style as the course site. Download `index.html` and `resume.json`. |
+| **4 Publish** | Pushes both files to your GitHub repo (Pages hosts it). Also loads `resume.json` back from the repo so you can update later. |
+
+`resume.json` stays the single source of truth. The artifact is the tool you use to change it.
+
+### Set it up
+
+1. Sign in at [claude.ai](https://claude.ai). In **Settings → Capabilities**, confirm **Artifacts** is on. If you can't find it, your organization may have disabled it.
+2. Open `portfolio-studio.html`, copy its contents, and start a new chat with:
+
+   > Before you create anything, ask me for my first name and wait for my answer. Then create this as an HTML artifact exactly as written, except set `const STUDIO_OWNER = ""` to my first name. Do not change anything else.
+   > (paste the file)
+
+   Claude asks for your name, and the Studio's header and welcome line then use it, for example "Priya's Portfolio Studio". If you skip this, the Studio picks up your name from `resume.json` once you load it.
+
+3. Use the artifact's **Copy** button or version history if you later want to save or roll back the Studio itself.
+
+### Run it
+
+1. **Import.** Select **Copy prompt** (Option A), attach your résumé PDF in the chat, paste the prompt, and send. Copy the JSON Claude returns and paste it into the Studio's last box, then select **Use this JSON**. (Option B converts the PDF inside the artifact, but the sandbox often blocks that call.) Open the **Edit** tab and check every date, number, and title against the PDF. Claude is told not to invent facts, but you are the editor.
+2. **Add what a PDF doesn't have.** In **Projects and sample work**, select **Add a project**. Give each a name, a link, a short description, and outcomes. Add profile links (LinkedIn, GitHub, a blog) under **Profile**.
+3. **Preview.** Review the site the way you review a doc: facts, tone, broken links.
+4. **Publish.** Open the **Publish** tab and enter your GitHub username, repository name, and branch. The tab then builds your links:
+   - a link to create the repo if it doesn't exist;
+   - a link to the token page with the name, 1-day expiry, and **Contents: read and write** already filled in;
+   - a link to your repo's **Settings → Pages**.
+
+   On the token page, choose **Only select repositories** and pick your portfolio repo. Generate the token, copy it once, paste it into the Studio, and select **Publish**. Your site appears at `https://<username>.github.io/<repo>/` within a minute or two. Delete the token afterwards.
+
+   No token? Skip this step and use the download-and-upload route below.
+
+### Keep it updated
+
+Whenever something changes (a new role, a new project):
+
+1. Open the Studio artifact. Enter your repo details.
+2. Select **Load resume.json from repo**.
+3. Edit, preview, and **Publish** again.
+
+The repository is your storage. Nothing is saved inside the artifact between visits, so always publish or download before you close it.
+
+### Read this before you create a token
+
+A personal access token (PAT) is a password for your repo. Whoever holds it can change that repo until it expires.
+
+- **Never share it.** Don't paste it into a chat (including this one), email, document, issue, commit, or screenshot. Don't ask anyone to "just try it" with yours.
+- **Never store it.** Keep it out of `resume.json`, the repo, and the artifact's code. Don't publish or share the artifact while a token is typed into it. The Studio holds it in memory only, so a refresh clears it.
+- **Limit it.** One repository, **Contents: read and write** only, 1-day expiry.
+- **Delete it when you're done** at [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens). If it leaks, delete it immediately.
+- Anything you publish is public. Don't put secrets or private contact details in `resume.json`.
+
+### If the artifact can't reach GitHub
+
+Whether an artifact may call `api.github.com` depends on your Claude.ai plan and your organization's settings. If **Publish** or **Load** fails with a network error:
+
+1. Use **Download index.html** and **Download resume.json** in the Preview tab.
+2. On GitHub, open your repo and select **Add file → Upload files**. Drop in both files and commit.
+3. To update later, paste your saved `resume.json` into the **Import** tab (**Already have a resume.json?**), edit, and download again.
+
+The in-page PDF conversion (Option B) can fail with "Failed to fetch" for the same reason. Option A, converting in the chat, doesn't depend on the artifact's network access.
+
+### Artifacts versus the Claude Code build
+
+| Portfolio Studio (artifact) | Claude Code build (Steps 1–4) |
+|---|---|
+| Browser only, no terminal, no local files | Skill + agent in a Git repo on your machine |
+| One generated `index.html` with your data embedded | `index.html` + `app.js` that fetch `resume.json` |
+| Best for keeping the site current | Best for learning the skill and agent primitives |
+
+Both produce a live GitHub Pages site from the same `resume.json`.
 
 ---
 

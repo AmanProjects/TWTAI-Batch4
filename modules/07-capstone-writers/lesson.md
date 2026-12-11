@@ -8,7 +8,7 @@
 > **Choosing a track.** This is the writers' version of Module 7. It produces the *same* live portfolio site as [`../07-capstone/`](../07-capstone/) but you never write HTML, CSS, or JavaScript. If you write code comfortably and want the protocol-level material, take the [engineering track](../07-capstone/lesson.md) instead. Facilitators: run one or the other, not both.
 
 
-> **Batch 4 schedule: Day 7, first half.** In this batch, Modules 7 and 8 share one two-hour session, and this module gets the first 70 minutes. Do **Part 2 (Set Up)** before class. In class: Part 1 as a 10-minute recap, then Part 3 (20 min), Part 4 (25 min), and Part 5 with the browser route (15 min). **Part 6 (`CLAUDE.md`) is homework**, and Part 7 stays optional. The second half of Day 7 is [Module 8, Ship Your Standard as a Plugin](../08-plugin-components-writers/lesson.md). Day 8 is a 15-minute refresh of the whole course, followed by capstone presentations.
+> **Batch 4 schedule: Day 7.** Day 7 is the whole two-hour session for this module. Do **Part 2 (Set Up)** before class. In class: Part 1 as a 10-minute recap, then Part 3 (20 min), Part 4 (25 min), Part 5 with the browser route (15 min), and Part 6 (`CLAUDE.md`, 15 min). Use the remaining time to polish your site, swap URLs with a peer for feedback, and start your capstone presentation. Part 7 stays optional. Day 8 is a 15-minute refresh of the whole course, followed by capstone presentations.
 
 ---
 
@@ -451,7 +451,7 @@ Five checks. All of them are editorial, not technical.
 
 1. **Publish** your portfolio and confirm the URL loads on your phone.
 2. **Rewrite every `highlights` line** in `resume.json` to start with a verb and carry a number where one exists. Push the change and watch the site update.
-3. **Write a `CLAUDE.md`** for the repo — run `/init`, then cut it in half.
+3. **Finish your `CLAUDE.md`** for the repo (started in class) — run `/init`, then cut it in half.
 4. **Prepare your Day 8 capstone presentation** (see `project-guidelines.md`). Day 8 opens with a 15-minute refresh, then the forum is yours.
 
 ---
@@ -479,4 +479,4 @@ Before Day 8, confirm you can:
 |---|---|
 | To hand-build the site and add an `about-me` MCP server | [Module 7, engineering track](../07-capstone/lesson.md) |
 | To build MCP servers yourself | [Module 6](../06-building-mcp-tools-advanced/lesson.md) |
-| To ship all of this to your team as one install | [Module 4](../04-skill-patterns-intermediate/lesson.md) and [Module 8](../08-plugin-components/lesson.md) |
+| To ship all of this to your team as one install | [Module 4](../04-skill-patterns-intermediate/lesson.md) (plugins and marketplaces) |
