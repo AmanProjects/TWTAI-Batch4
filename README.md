@@ -35,7 +35,7 @@ The curriculum is deliberately structured across five skill tiers — **Novice �
 
 ```
 NOVICE          BEGINNER        INTERMEDIATE    ADVANCED        EXPERT
-Module 1-2      Module 3        Module 4-5      Module 6        Module 7-8
+Module 1-2      Module 3        Module 4-5      Module 6        Module 7
 
 Understand AI   Write prompts   Build skills    Build MCP       Lead & mentor
 and MCP         and first       and patterns    servers and     others; ship
@@ -46,7 +46,7 @@ concepts        skill                           workflows       production tools
 
 ## Course Structure
 
-Eight modules over eight workshop days, two hours each. Modules 7 and 8 run together on Day 7, each with a parallel **writers' track** (no-code) alongside the engineering track. Day 8 is a 15-minute refresh followed by capstone presentations (see [project-guidelines.md](project-guidelines.md)).
+Seven modules over seven workshop days, two hours each, plus Day 8. Module 7 fills Day 7 and has a parallel **writers' track** (no-code) alongside the engineering track. Day 8 is a 15-minute refresh followed by capstone presentations (see [project-guidelines.md](project-guidelines.md)).
 
 | Module | Level | Topic | Folder | Duration |
 |--------|-------|-------|--------|----------|
@@ -56,8 +56,7 @@ Eight modules over eight workshop days, two hours each. Modules 7 and 8 run toge
 | 4 | 🟡 Intermediate | **Sharing your skills** — marketplaces, plugins, install and publish | `04-skill-patterns-intermediate` | 2 hrs |
 | 5 | 🟡 Intermediate | **Advanced skills** — MCP servers, multi-step workflows, peer review | `05-advanced-skills-intermediate` | 2 hrs |
 | 6 | 🟠 Advanced | **Building MCP tools** — explore and extend a real MCP server | `06-building-mcp-tools-advanced` | 2 hrs |
-| 7 | 🟠 Advanced | **Capstone** — build and publish a portfolio site (+ writers' track) | `07-capstone`, `07-capstone-writers` | Day 7, first half |
-| 8 | 🔴 Expert | **Plugin anatomy** — every component, ship your standard (+ writers' track) | `08-plugin-components`, `08-plugin-components-writers` | Day 7, second half |
+| 7 | 🟠 Advanced | **Capstone** — build and publish a portfolio site (+ writers' track) | `07-capstone`, `07-capstone-writers` | Day 7 |
 | — | — | **Refresh and capstone presentations** | [`project-guidelines.md`](project-guidelines.md) | Day 8 |
 
 **Total:** 16 hours live + ~2 hrs pre-work + ~1–2 hrs/week practice
@@ -155,9 +154,7 @@ TWTAI-Batch4/
     06-building-mcp-tools-advanced/   # 🟠 Advanced (+ style-guide-enforcer server)
     07-capstone/                      # 🟠 Advanced — engineering track
     07-capstone-writers/              # 🟠 Advanced — writers' track
-    08-plugin-components/             # 🔴 Expert — engineering track
-    08-plugin-components-writers/     # 🔴 Expert — writers' track
-  slides/                        # Presentation decks (modules 00–08)
+  slides/                        # Presentation decks (modules 00–07)
   resources/
     cheat-sheet.md               # Quick reference for all skills
     skill-templates.md           # Copy-paste skill templates

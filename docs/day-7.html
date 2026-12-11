@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Day 7—Capstone portfolio and team plugin</title>
+<title>Day 7—Capstone portfolio</title>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -27,12 +27,12 @@
 <section class="subhero">
   <div class="subhero-inner">
     <div class="crumb"><a href="index.html">Overview</a> &nbsp;/&nbsp; Day 7</div>
-    <h1>Day 7—Capstone: publish your portfolio, then ship your standard as a plugin</h1>
+    <h1>Day 7—Capstone: publish your portfolio</h1>
     <div class="metatags">
       <span class="badge advanced">Advanced</span>
-      <span class="pill">Modules 7 and 8</span>
+      <span class="pill">Module 7</span>
       <span class="pill">2 hours</span>
-      <span class="pill">Pre-reading: about 30 min</span>
+      <span class="pill">Pre-reading: about 15 min</span>
       <span class="pill">Publishes to the web</span>
     </div>
   </div>
@@ -42,47 +42,22 @@
 
   <div class="callout web">
     <div class="callout-title">Full lessons</div>
-    <p>This page is the workshop summary and agenda. The day draws on two lessons: <a href="lessons/module-7-writers.html">Module 7, your portfolio, single-sourced</a> and <a href="lessons/module-8-writers.html">Module 8, ship your standard as a plugin</a>. Engineering-track depth is in the <a href="lessons/module-7.html">Module 7</a> and <a href="lessons/module-8.html">Module 8</a> engineering lessons, which you can work through at your own pace.</p>
+    <p>This page is the workshop summary and agenda. The full lesson is <a href="lessons/module-7-writers.html">Module 7, your portfolio, single-sourced</a>. Engineering-track depth, including the Claude.ai Portfolio Studio artifact, is in the <a href="lessons/module-7.html">Module 7 engineering lesson</a>, which you can work through at your own pace.</p>
   </div>
 
   <section>
     <p class="section-label">Overview</p>
-    <h2>Build something for you, then something for your team</h2>
-    <p class="lead-text">Day 7 brings the whole course together in one session. In the first half you turn your résumé into structured data, have an agent build a portfolio site from it, review the result like an editor, and publish it to a public URL. In the second half you package your team's writing standard as a plugin that a colleague can install in one step. The building blocks are the same in both halves: a skill, an agent or hook, and a way to share them.</p>
-  </section>
-
-  <section>
-    <p class="section-label">How two sessions fit into one</p>
-    <h2>What we kept, merged, and moved</h2>
-    <div class="grid-2">
-      <div class="card">
-        <h3>Merged</h3>
-        <p>Both lessons opened with their own 20 to 25 minutes on "what is a skill, an agent, a hook, a plugin." That is now one 10-minute recap, because you have used all of them by Day 7.</p>
-      </div>
-      <div class="card">
-        <h3>Trimmed</h3>
-        <p>Each hands-on part keeps its core steps and loses some buffer. The plugin build uses the house-style plugin as a starting point, so you write your skill and hook instead of setting everything up from scratch.</p>
-      </div>
-      <div class="card">
-        <h3>Moved to pre-reading</h3>
-        <p>Setting up your portfolio folder, and the plugin lesson's opening sections on the problem plugins solve and what is in the box. Both are reading or one-off setup, so you can do them before class.</p>
-      </div>
-      <div class="card">
-        <h3>Moved to homework or self-paced</h3>
-        <p>Writing a <code>CLAUDE.md</code>, asking teammates for a setting on install (<code>userConfig</code>), and why plugins are becoming a cross-tool standard. The engineering-track material is self-paced. The language server material is no longer part of the course.</p>
-      </div>
-    </div>
+    <h2>Build something that is yours and public</h2>
+    <p class="lead-text">Day 7 brings the course together in one build. You turn your résumé into structured data, have an agent build a portfolio site from it, review the result like an editor, and publish it to a public URL. You already shipped a plugin and marketplace on Day 4, so there is no second build today. The whole two hours go to the portfolio.</p>
   </section>
 
   <section>
     <p class="section-label">Before class</p>
-    <h2>Pre-reading and setup (about 30 minutes)</h2>
+    <h2>Pre-reading and setup (about 15 minutes)</h2>
     <ul>
       <li>Have your résumé ready: PDF, Word, or plain text.</li>
       <li>Do <a href="lessons/module-7-writers.html">Module 7, Part 2: Set Up</a>. Create your <code>portfolio</code> folder and open Claude Code in it.</li>
-      <li>Read <a href="lessons/module-8-writers.html">Module 8, "The Problem This Solves" and Part 1</a>: the four pieces to tell apart and the token budget.</li>
-      <li>Find the style-check skill you wrote in Module 3. You will turn it into a plugin.</li>
-      <li>Have a free GitHub account and your Module 4 marketplace repository to hand.</li>
+      <li>Have a free GitHub account ready.</li>
     </ul>
   </section>
 
@@ -94,8 +69,7 @@
       <li>Turn a résumé into structured <code>resume.json</code> and edit it for truth and emphasis.</li>
       <li>Direct an agent to build a portfolio site, reviewing its work rather than writing it.</li>
       <li>Publish the site to a public URL and update it later by changing one file.</li>
-      <li>Package your team's standard as a plugin with a skill and a hook, and check it.</li>
-      <li>Get a teammate running your plugin cold, through your marketplace.</li>
+      <li>Write a <code>CLAUDE.md</code> so Claude follows your conventions in every session.</li>
     </ul>
   </section>
 
@@ -103,18 +77,17 @@
     <p class="section-label">Agenda</p>
     <h2>Two-hour flow</h2>
     <ul class="agenda">
-      <li><div class="time">0:00–0:10</div><div class="what">The building blocks, one more time</div><div class="detail">Skill, agent, hook, MCP server, plugin: the decision that trips everyone up, and why every piece in a plugin costs tokens.</div></li>
+      <li><div class="time">0:00–0:10</div><div class="what">The building blocks, one more time</div><div class="detail">Skill, agent, hook, MCP server, plugin: the decision that trips everyone up.</div></li>
       <li><div class="time">0:10–0:30</div><div class="what">Your résumé becomes data</div><div class="detail">Create the <code>/parse-resume</code> skill, then spend ten minutes editing <code>resume.json</code> for truth and emphasis. Do not skip the editing.</div></li>
       <li><div class="time">0:30–0:55</div><div class="what">Direct the agent to build the site</div><div class="detail">Create <code>portfolio-builder</code>, run it, preview, and review it like an editor.</div></li>
       <li><div class="time">0:55–1:10</div><div class="what">Publish</div><div class="detail">The browser-only GitHub Pages route. You leave this block with a live URL.</div></li>
-      <li><div class="time">1:10–1:20</div><div class="what">Read a real plugin</div><div class="detail">The four files that matter in <code>house-style</code>, and the manifest.</div></li>
-      <li><div class="time">1:20–1:45</div><div class="what">Build your own plugin</div><div class="detail">Scaffold it, turn your Module 3 skill into the plugin's skill, add a reminder hook, check it, and have a partner test it cold. Adding a tool is optional.</div></li>
-      <li><div class="time">1:45–1:55</div><div class="what">Ship it</div><div class="detail">Add it to your Module 4 marketplace, and learn the few rules that break plugins.</div></li>
-      <li><div class="time">1:55–2:00</div><div class="what">Wrap-up and Day 8 brief</div><div class="detail">What happens on Day 8, and what to bring to your presentation.</div></li>
+      <li><div class="time">1:10–1:25</div><div class="what">Write your <code>CLAUDE.md</code></div><div class="detail">Run <code>/init</code>, then cut it in half.</div></li>
+      <li><div class="time">1:25–1:50</div><div class="what">Polish and peer review</div><div class="detail">Swap URLs with a partner. Check every fact against your résumé. Engineering track: use the Portfolio Studio artifact to add projects and links.</div></li>
+      <li><div class="time">1:50–2:00</div><div class="what">Wrap-up and Day 8 brief</div><div class="detail">What happens on Day 8, and what to bring to your presentation.</div></li>
     </ul>
     <div class="callout warn">
       <div class="callout-title">Facilitator note: protect the publish step</div>
-      <p>If the room runs late, shorten the plugin build, not the publish step. Everyone should leave with a live URL. A plugin can be finished as homework with a partner, but a half-published site is hard to rescue alone.</p>
+      <p>If the room runs late, shorten the polish block, not the publish step. Everyone should leave with a live URL. A half-published site is hard to rescue alone.</p>
     </div>
   </section>
 
@@ -124,27 +97,15 @@
     <div class="compare">
       <div class="col cli">
         <h4>Claude Code (as written)</h4>
-        <p class="small">Preview the site with <code>python3 -m http.server</code> and publish with <code>git</code> if you prefer. For the plugin, scaffold with <code>claude plugin init ... --with skills hooks</code>, load it with <code>claude --plugin-dir</code>, check it with <code>claude plugin validate</code>, then install it from your marketplace.</p>
+        <p class="small">Preview the site with <code>python3 -m http.server</code> and publish with <code>git</code> if you prefer.</p>
       </div>
       <div class="col web">
         <h4>Claude.ai web interface</h4>
-        <p class="small">The portfolio half works fully in the browser: generate the site as an Artifact, parse the résumé with a Skill, and publish with the <b>browser-only route</b>. The plugin half has no browser equivalent. Pair with a Claude Code user, or build the web version of "ship your standard": an <b>organization-provisioned Skill</b> that a Team or Enterprise admin publishes once for everyone.</p>
+        <p class="small">The whole day works in the browser: run the <b>Portfolio Studio</b> artifact to turn your PDF into <code>resume.json</code>, add projects and links, and publish to GitHub Pages. If the artifact can't reach GitHub, download the files and use the <b>browser-only upload route</b>.</p>
       </div>
-    </div>
-    <div class="callout clionly">
-      <div class="callout-title">Plugins need Claude Code</div>
-      <p>Building, checking, and installing a plugin happens in Claude Code. Web-only participants should sit with a Claude Code user for the second half of the day.</p>
     </div>
   </section>
 
-  <section>
-    <p class="section-label">A warning worth repeating</p>
-    <h2>Every component costs tokens, always</h2>
-    <div class="callout warn">
-      <div class="callout-title">The budget nobody tells you about</div>
-      <p>Each piece a plugin adds is loaded into context in every conversation, whether or not it is used. A lean plugin that does one thing well beats a kitchen-sink plugin that slows every session. Add a component only when it earns its place.</p>
-    </div>
-  </section>
 
   <section>
     <p class="section-label">Homework</p>
@@ -152,8 +113,7 @@
     <ul>
       <li>Polish your live site and share the URL with a peer for feedback.</li>
       <li>Write a <code>CLAUDE.md</code> for your portfolio repository: run <code>/init</code>, then cut it in half (Module 7, Part 6).</li>
-      <li>Get one teammate to install and run your plugin. Then add one <code>userConfig</code> value so another team could use it unchanged (Module 8, Part 4).</li>
-      <li><b>Prepare your capstone presentation</b>: a 3-slide deck and a demo video of 2 minutes or less. See the <a href="https://github.com/AmanProjects/TWTAI-Batch4/blob/main/project-guidelines.md">capstone project guidelines</a>.</li>
+            <li><b>Prepare your capstone presentation</b>: a 3-slide deck and a demo video of 2 minutes or less. See the <a href="https://github.com/AmanProjects/TWTAI-Batch4/blob/main/project-guidelines.md">capstone project guidelines</a>.</li>
     </ul>
   </section>
 
@@ -163,8 +123,8 @@
     <ul class="objectives">
       <li>My portfolio site is live at a public URL.</li>
       <li>I can update it by editing one data file.</li>
-      <li>I built and checked a plugin with a skill and a hook, or an org Skill on the web.</li>
-      <li>A teammate ran my plugin cold, and I can justify every piece in it.</li>
+      <li>I wrote a <code>CLAUDE.md</code> for my portfolio repository.</li>
+      <li>A peer reviewed my site and I fixed what they found.</li>
     </ul>
   </section>
 
